@@ -1,4 +1,5 @@
 from dotenv import load_dotenv
+from pydantic import Field
 from pydantic_settings import BaseSettings
 
 # Load .env into the environment, so Pydantic AI also finds OPENAI_API_KEY.
@@ -10,9 +11,18 @@ class Settings(BaseSettings):
     google_client_secret: str
     google_refresh_token: str
     database_url: str
-    classifier_model: str = "openai:gpt-6-luna"
-    agent_model: str = "openai:gpt-6.1-terra"
-    poll_interval_seconds: int = 60
+    classifier_model: str = Field(
+        default="openai:gpt-6-luna",
+        validation_alias="CLASSIFIER_MODEL",
+    )
+    agent_model: str = Field(
+        default="openai:gpt-6.1-terra",
+        validation_alias="AGENT_MODEL",
+    )
+    poll_interval_seconds: int = Field(
+        default=60,
+        validation_alias="POLL_INTERVAL_SECONDS",
+    )
     dashboard_username: str = "admin"
     dashboard_password: str = ""
 
